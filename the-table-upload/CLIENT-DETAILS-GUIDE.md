@@ -18,12 +18,12 @@ You never need to edit the component files for a normal hand-over.
 - [ ] Address, Google Maps link, phone, WhatsApp number, email, opening hours (`contact`)
 - [ ] Social media links (`social`)
 - [ ] Menu dishes, descriptions and **real prices** (`menu.items`), then remove the placeholder note (`menu.note`)
-- [ ] Real offers, or remove them (`offers.items`), and change `offers.sampleLabel`
+- [ ] Real offers, or remove them (`offers.items`)
 - [ ] The restaurant's own photos (`/public/images`, then `hero.plates`, `about.images`, `gallery.items`)
 - [ ] Reservation times and closed days (`reservations.timeSlots`, `reservations.closedWeekdays`)
 - [ ] Logo, if the client has one (`branding.logo.imagePath`)
 - [ ] Brand colours, if needed (`branding.colors`)
-- [ ] Turn off the demo label: `demo.showLabel: false`
+- [x] Demo label is already off (`demo.showLabel: false`)
 - [ ] Let search engines in: `seo.hideFromSearchEngines: false`
 - [ ] Connect the reservation form to a real service (see the last section below)
 
@@ -43,7 +43,7 @@ You never need to edit the component files for a normal hand-over.
 `title` and `description` appear in the browser tab and in Google results. Keep `hideFromSearchEngines: true` while the site is a demo.
 
 ### `demo`
-`showLabel: false` removes the small "Demo website" button in the bottom-right corner and the demo line in the footer.
+Off by default. `showLabel: true` shows a small "Demo website" button in the bottom-right corner and a demo line in the footer.
 
 ### `branding`
 - `colors` are six hex colours used across the whole site. Change `accent` to recolour every button, link and highlight at once. Keep `text` dark and `background` light so text stays readable.
@@ -91,7 +91,7 @@ The first screen. `headline` has two lines: the second is shown in italic in the
 Dishes without an `image` show a small initial instead, so photos are optional.
 
 ### `offers`
-Each offer has a `title`, `description`, `price` (free text, e.g. `"₦12,000"` or `"50% off starters"`), `when` and `image`. Every card shows `sampleLabel`; change it (or set it to the offer's end date) once the offers are real.
+Each offer has a `title`, `description`, `price` (free text, e.g. `"₦12,000"` or `"50% off starters"`), `when` and `image`. `sampleLabel` adds an optional badge to every card, such as "This week only"; leave it as `""` for none.
 
 ### `gallery`
 Add, remove or reorder photos. `wide: true` makes a photo span two columns. Keep an even number of grid cells (a wide photo counts as two) so the last row fills up.
@@ -119,6 +119,6 @@ Fourteen of the demo photos are from Unsplash, used under the free Unsplash Lice
 
 ## The reservation form
 
-The form is a front-end demo: it checks the details and shows a confirmation, but **nothing is sent or saved** and the confirmation says so. It also offers a "Send these details on WhatsApp" button, which opens WhatsApp with the request filled in, to the number in `contact.whatsappNumber`.
+The form checks the guest's details, then asks them to send the request on WhatsApp, already filled in, to the number in `contact.whatsappNumber`. The table is confirmed when the restaurant replies. Nothing is stored on the website itself, so there is no database to look after.
 
-To take real bookings later, connect it to a form or booking service of the client's choice (for example a form-to-email service, or the restaurant's booking platform) inside `src/components/Reservations.tsx`, in the `onSubmit` function, and update `reservations.confirmation` to match.
+To take bookings another way later (a form-to-email service or the restaurant's booking platform), connect it inside `src/components/Reservations.tsx`, in the `onSubmit` function, and update `reservations.confirmation` to match.

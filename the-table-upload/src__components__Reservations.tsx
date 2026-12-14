@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck, MessageCircle, RotateCcw } from "lucide-react";
+import { CalendarCheck, MessageCircle, PencilLine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig, whatsappLink } from "@/data/siteConfig";
 import { Heading } from "./ui";
@@ -67,10 +67,8 @@ export function Reservations() {
     setSent(values);
   };
 
-  const reset = () => {
-    setValues(empty);
-    setSent(null);
-  };
+  // Back to the form with the details still filled in.
+  const reset = () => setSent(null);
 
   const field = (key: keyof Values) => ({
     id: `res-${key}`,
@@ -139,11 +137,11 @@ export function Reservations() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={whatsappLink(whatsappText)} target="_blank" rel="noreferrer" className="btn btn-clay">
                   <MessageCircle className="size-4" aria-hidden="true" />
-                  Send these details on WhatsApp
+                  Send request on WhatsApp
                 </a>
                 <button type="button" onClick={reset} className="btn btn-outline">
-                  <RotateCcw className="size-4" aria-hidden="true" />
-                  Start a new request
+                  <PencilLine className="size-4" aria-hidden="true" />
+                  Edit details
                 </button>
               </div>
             </div>
@@ -208,7 +206,7 @@ export function Reservations() {
                 <textarea {...field("message")} className="field min-h-28 resize-y" rows={3} placeholder="Birthday, allergies, a high chair…" />
               </div>
               <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-ink/60">Demo form: nothing is sent or booked.</p>
+                <p className="text-sm text-ink/60">Next, you’ll send this to us on WhatsApp.</p>
                 <button type="submit" className="btn btn-clay">
                   Request a table
                 </button>

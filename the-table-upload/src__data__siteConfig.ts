@@ -54,8 +54,8 @@ export const siteConfig = {
 
   // ── Demo label ─────────────────────────────────────────────────────
   demo: {
-    // Set to false to remove the small "Demo website" label.
-    showLabel: true,
+    // Set to true to show a small "Demo website" label in the corner and footer.
+    showLabel: false,
     labelText: "Demo website",
     labelDetail: "Sample menu, prices and photos. Bookings are not sent anywhere.",
   },
@@ -174,8 +174,8 @@ export const siteConfig = {
     heading: "The menu",
     intro: "Made for sharing. Order a few plates each and pass them round.",
     currency: "₦",
-    // Shown under the menu. Keep this while prices are placeholders.
-    note: "Sample menu for this demo. All dishes and prices are placeholders, not real prices.",
+    // Optional line under the menu, e.g. "Prices include VAT." Leave as "" to hide it.
+    note: "",
     categories: [
       { id: "starters", label: "Starters" },
       { id: "mains", label: "Main courses" },
@@ -211,9 +211,9 @@ export const siteConfig = {
   // ── Special offers ─────────────────────────────────────────────────
   offers: {
     heading: "This week at the table",
-    intro: "Sample offers to show how promotions look on the site.",
-    // Shown on every offer card. Keep it while offers are not real.
-    sampleLabel: "Sample offer",
+    intro: "Good food, better value. Here’s what’s on this week.",
+    // Optional badge on every offer card, e.g. "This week only". Leave as "" to hide it.
+    sampleLabel: "",
     // REPLACE WITH CLIENT DETAILS
     items: [
       {
@@ -243,7 +243,7 @@ export const siteConfig = {
   // ── Gallery ────────────────────────────────────────────────────────
   gallery: {
     heading: "From our table",
-    intro: "Sample photography for this demo.",
+    intro: "A look around the room, the kitchen and the table.",
     // "wide" photos take two columns on larger screens.
     // REPLACE WITH CLIENT DETAILS (the restaurant's own photos)
     items: [
@@ -271,10 +271,10 @@ export const siteConfig = {
     timeSlots: ["12:00", "12:30", "13:00", "13:30", "14:00", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"],
     // Days the restaurant is closed (0 = Sunday … 6 = Saturday). The form blocks these dates.
     closedWeekdays: [1],
-    // Shown after the form is sent. This is a demo, so it must not claim a booking was made.
+    // Shown after the form is filled in. The request reaches the restaurant when the guest sends it on WhatsApp.
     confirmation: {
-      heading: "Thanks, your request is ready",
-      text: "This is a demo website, so nothing has been sent and no table has been booked. On the live site, this request would go to the restaurant to confirm.",
+      heading: "One last step",
+      text: "Send your request to us on WhatsApp with the button below. Your table is confirmed once we reply.",
     },
   },
 };

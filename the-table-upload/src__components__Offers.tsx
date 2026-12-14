@@ -24,10 +24,12 @@ export function Offers() {
                   loading="lazy"
                   className="size-full object-cover transition-[scale] duration-700 ease-soft group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-bone px-3 py-1.5 text-xs font-semibold text-ink shadow">
-                  <span className="size-1.5 rounded-full bg-palm" aria-hidden="true" />
-                  {offers.sampleLabel}
-                </span>
+                {offers.sampleLabel && (
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-bone px-3 py-1.5 text-xs font-semibold text-ink shadow">
+                    <span className="size-1.5 rounded-full bg-palm" aria-hidden="true" />
+                    {offers.sampleLabel}
+                  </span>
+                )}
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-serif text-[1.65rem] leading-tight">{offer.title}</h3>

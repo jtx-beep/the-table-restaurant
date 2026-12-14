@@ -84,7 +84,7 @@ export function MenuSection() {
           ))}
         </ul>
 
-        <p className="mt-8 text-sm text-ink/60">{menu.note}</p>
+        {menu.note && <p className="mt-8 text-sm text-ink/60">{menu.note}</p>}
       </div>
     </section>
   );

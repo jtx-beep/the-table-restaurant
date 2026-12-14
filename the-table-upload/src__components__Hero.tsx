@@ -66,7 +66,6 @@ export function Hero() {
               made for sharing
             </span>
           </div>
-          <figcaption className="mt-2 text-right text-xs text-ink/55">Sample photography for this demo</figcaption>
         </figure>
       </div>
     </section>
